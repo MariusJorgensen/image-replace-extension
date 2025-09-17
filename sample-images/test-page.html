@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page for Image Replacer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .image-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .image-section h3 {
+            margin-top: 0;
+            color: #555;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Image Replacer Test Page</h1>
+        <p>This page contains various images that you can use to test the Chrome extension. Try replacing these images with your local images!</p>
+        
+        <div class="image-section">
+            <h3>Sample Images from External Sources</h3>
+            <div class="description">These images are loaded from external URLs and can be replaced with your local images.</div>
+            
+            <img src="https://picsum.photos/300/200?random=1" alt="Random image 1" title="Random image from Picsum">
+            <img src="https://picsum.photos/300/200?random=2" alt="Random image 2" title="Random image from Picsum">
+            <img src="https://picsum.photos/300/200?random=3" alt="Random image 3" title="Random image from Picsum">
+            
+            <h4>Different Image Sources:</h4>
+            <img src="https://via.placeholder.com/300x200/FF6B6B/FFFFFF?text=Placeholder+1" alt="Placeholder 1">
+            <img src="https://via.placeholder.com/300x200/4ECDC4/FFFFFF?text=Placeholder+2" alt="Placeholder 2">
+            <img src="https://via.placeholder.com/300x200/45B7D1/FFFFFF?text=Placeholder+3" alt="Placeholder 3">
+        </div>
+        
+        <div class="image-section">
+            <h3>Instructions for Testing</h3>
+            <ol>
+                <li>Install the Chrome extension</li>
+                <li>Click on the extension icon in your browser toolbar</li>
+                <li>Toggle the extension "ON"</li>
+                <li>Add image mappings:
+                    <ul>
+                        <li><strong>Original URL:</strong> https://picsum.photos/300/200?random=1</li>
+                        <li><strong>Local URL:</strong> file:///path/to/your/local/image.jpg</li>
+                    </ul>
+                </li>
+                <li>Refresh this page to see the images replaced</li>
+            </ol>
+        </div>
+        
+        <div class="image-section">
+            <h3>Dynamic Content Test</h3>
+            <div class="description">Click the button below to add more images dynamically to test the extension's ability to replace images added after page load.</div>
+            <button onclick="addDynamicImage()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Add Dynamic Image</button>
+            <div id="dynamicImages"></div>
+        </div>
+    </div>
+
+    <script>
+        let dynamicImageCount = 0;
+        
+        function addDynamicImage() {
+            dynamicImageCount++;
+            const container = document.getElementById('dynamicImages');
+            const img = document.createElement('img');
+            img.src = `https://picsum.photos/300/200?random=${dynamicImageCount + 10}`;
+            img.alt = `Dynamic image ${dynamicImageCount}`;
+            img.title = `This image was added dynamically #${dynamicImageCount}`;
+            img.style.margin = '10px 0';
+            img.style.borderRadius = '4px';
+            container.appendChild(img);
+        }
+    </script>
+</body>
+</html>
